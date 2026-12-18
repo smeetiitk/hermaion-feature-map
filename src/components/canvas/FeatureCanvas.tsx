@@ -17,6 +17,7 @@ import { useMediaQuery } from '../../hooks/useMediaQuery';
 import { FIT_MAX_ZOOM, fitPadding, revealNode } from '../../lib/focus';
 import { searchNodes } from '../../lib/search';
 import { toast } from '../../lib/toast';
+import { cn } from '../ui/primitives';
 import { useMap } from '../../store/mapStore';
 import { useUi } from '../../store/uiStore';
 import { edgeTypes, type FlowEdge } from './FloatingEdge';
@@ -34,6 +35,8 @@ export function FeatureCanvas() {
   const connect = useMap((s) => s.connect);
   const pulses = useMap((s) => s.pulses);
   const initialLoad = useMap((s) => s.initialLoad);
+  const leaving = useMap((s) => s.leaving);
+  const freshEdgeIds = useMap((s) => s.freshEdgeIds);
   const theme = useUi((s) => s.theme);
   const isMobile = useMediaQuery('(max-width: 767px)');
 
@@ -102,16 +105,42 @@ export function FeatureCanvas() {
       return rf;
     });
     cache.current = next;
+    // Bubbles removed from data/graph.json stay for a moment so they can fade out.
+    for (const n of leaving?.nodes ?? []) {
+      if (next.has(n.id)) continue;
+      const d = NODE_DIAMETER[n.size];
+      const pos = n.position ?? { x: 0, y: 0 };
+      out.push({
+        id: n.id,
+        type: n.size,
+        position: { x: pos.x - d / 2, y: pos.y - d / 2 },
+        width: d,
+        height: d,
+        measured: { width: d, height: d },
+        data: { node: n, enterDelay: 0, isConnectSource: false },
+        hidden: isHidden(n),
+        className: 'is-leaving',
+        zIndex: 0,
+        draggable: false,
+        selectable: false,
+        focusable: false,
+        connectable: false,
+      });
+    }
     return out;
-  }, [graph.nodes, lit, isHidden, selectedId, pulses, connect, initialLoad, delays]);
+  }, [graph.nodes, lit, isHidden, selectedId, pulses, connect, initialLoad, delays, leaving]);
 
   const hub = graph.nodes.find((n) => n.size === 'hub')?.position ?? { x: 0, y: 0 };
   const neutral = theme === 'dark' ? 'rgba(255,255,255,0.17)' : 'rgba(30,35,52,0.24)';
 
   const edges = useMemo<FlowEdge[]>(() => {
-    return graph.edges.map((e) => {
-      const s = byId.get(e.source);
-      const t = byId.get(e.target);
+    const fresh = new Set(freshEdgeIds);
+    const gone = new Map((leaving?.nodes ?? []).map((n) => [n.id, n]));
+    const leavingEdges = (leaving?.edges ?? []).filter((e) => !graph.edges.some((x) => x.id === e.id));
+    const all = [...graph.edges.map((e) => ({ e, leaving: false })), ...leavingEdges.map((e) => ({ e, leaving: true }))];
+    return all.map(({ e, leaving: isLeaving }) => {
+      const s = byId.get(e.source) ?? gone.get(e.source);
+      const t = byId.get(e.target) ?? gone.get(e.target);
       const hidden = !s || !t || isHidden(s) || isHidden(t);
       const active = !!selectedId && (e.source === selectedId || e.target === selectedId);
       const dimmed = lit ? (selectedId ? !active : !(lit.has(e.source) && lit.has(e.target))) : false;
@@ -127,7 +156,7 @@ export function FeatureCanvas() {
         target: e.target,
         type: 'floating',
         hidden,
-        className: dimmed ? 'is-dimmed' : undefined,
+        className: isLeaving ? 'is-leaving' : cn(dimmed && 'is-dimmed', fresh.has(e.id) && 'is-fresh') || undefined,
         zIndex: active ? 1 : 0,
         markerEnd: { type: MarkerType.ArrowClosed, width: 13, height: 13, color, strokeWidth: 1 },
         data: { kind: e.kind, color, active, hub, label: e.label, dimmed },
@@ -135,7 +164,7 @@ export function FeatureCanvas() {
         focusable: false,
       } satisfies FlowEdge;
     });
-  }, [graph.edges, byId, isHidden, selectedId, lit, neutral, theme, hub.x, hub.y]);
+  }, [graph.edges, byId, isHidden, selectedId, lit, neutral, theme, hub.x, hub.y, leaving, freshEdgeIds]);
 
   const onNodesChange = useCallback((changes: NodeChangeset<BubbleNode>) => {
     const { graph: g } = useMap.getState();
@@ -153,6 +182,7 @@ export function FeatureCanvas() {
 
   const onNodeClick: NodeMouseHandler<BubbleNode> = useCallback((_e, node) => {
     const s = useMap.getState();
+    if (node.className === 'is-leaving') return;
     if (!s.connect.active) {
       s.select(node.id);
       revealNode(flow, node.id);

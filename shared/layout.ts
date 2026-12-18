@@ -1,4 +1,5 @@
-import type { FeatureNode, Graph, NodeSize, Position } from './types';
+import { edgeControlPoint } from './edgeCurve.ts';
+import type { FeatureNode, Graph, NodeSize, Position } from './types.ts';
 
 /** Rendered circle diameter per bubble size (px, canvas units). */
 export const NODE_DIAMETER: Record<NodeSize, number> = { hub: 196, major: 140, minor: 70 };
@@ -106,15 +107,43 @@ export function radialLayout(graph: Graph): Record<string, Position> {
   return out;
 }
 
-/** Apply positions to any nodes that don't have one yet (or to all, when force=true). */
-export function withLayout(graph: Graph, force = false): Graph {
-  const needs = force || graph.nodes.some((n) => !n.position);
-  if (!needs) return graph;
-  const pos = radialLayout(graph);
-  return {
-    ...graph,
-    nodes: graph.nodes.map((n) => (force || !n.position ? { ...n, position: pos[n.id] ?? n.position ?? { x: 0, y: 0 } } : n)),
-  };
+/** Where a bubble without a position should go: majors around the hub, minors next to their parent. */
+function anchorFor(graph: Graph, node: FeatureNode): string | undefined {
+  const positioned = (id: string | undefined) => (id && graph.nodes.some((n) => n.id === id && n.position) ? id : undefined);
+  if (node.size === 'major') return findHub(graph)?.id;
+  const treeParent = graph.edges.find((e) => e.kind === 'tree' && e.target === node.id)?.source;
+  const neighbour = graph.edges.find((e) => (e.source === node.id && positioned(e.target)) || (e.target === node.id && positioned(e.source)));
+  return (
+    positioned(node.parent) ??
+    positioned(treeParent) ??
+    (neighbour ? (neighbour.source === node.id ? neighbour.target : neighbour.source) : undefined) ??
+    findHub(graph)?.id
+  );
+}
+
+/**
+ * Give every bubble without a position one. Positions in `keep` (what the app already
+ * shows) are used first; the rest go next to their parent, in a free spot clear of the
+ * existing connections. When most of the map has no positions, those bubbles get the
+ * radial layout instead. Returns the same object when nothing needed placing.
+ */
+export function placeMissing(graph: Graph, keep?: ReadonlyMap<string, Position>): Graph {
+  let nodes = graph.nodes.map((n) => (n.position || !keep?.has(n.id) ? n : { ...n, position: keep.get(n.id) }));
+  const missing = nodes.filter((n) => !n.position);
+  if (!missing.length) return nodes.every((n, i) => n === graph.nodes[i]) ? graph : { ...graph, nodes };
+
+  if (missing.length > nodes.length / 2) {
+    const pos = radialLayout({ ...graph, nodes });
+    return { ...graph, nodes: nodes.map((n) => (n.position ? n : { ...n, position: pos[n.id] ?? { x: 0, y: 0 } })) };
+  }
+
+  let g: Graph = { ...graph, nodes };
+  for (const m of missing) {
+    const position = m.size === 'hub' ? { x: 0, y: 0 } : findFreeSpot(g, anchorFor(g, m), m.size);
+    nodes = g.nodes.map((n) => (n.id === m.id ? { ...n, position } : n));
+    g = { ...g, nodes };
+  }
+  return g;
 }
 
 function isFree(graph: Graph, p: Position, size: NodeSize, ignoreId?: string): boolean {
@@ -137,14 +166,26 @@ function segmentDistance(p: Position, a: Position, b: Position): number {
   return Math.hypot(p.x - (a.x + t * dx), p.y - (a.y + t * dy));
 }
 
-/** How far p is from the nearest existing connection (straight-line approximation). */
+const CURVE_STEPS = 12;
+
+/** How far p is from the nearest existing connection, measured along the curves the canvas draws. */
 function edgeClearance(graph: Graph, p: Position): number {
   const pos = new Map(graph.nodes.filter((n) => n.position).map((n) => [n.id, n.position!]));
+  const hub = findHub(graph)?.position ?? { x: 0, y: 0 };
   let min = Infinity;
   for (const e of graph.edges) {
     const a = pos.get(e.source);
     const b = pos.get(e.target);
-    if (a && b) min = Math.min(min, segmentDistance(p, a, b));
+    if (!a || !b) continue;
+    const c = edgeControlPoint(a, b, e.kind, hub);
+    let prev = a;
+    for (let i = 1; i <= CURVE_STEPS; i++) {
+      const t = i / CURVE_STEPS;
+      const u = 1 - t;
+      const q = { x: u * u * a.x + 2 * u * t * c.x + t * t * b.x, y: u * u * a.y + 2 * u * t * c.y + t * t * b.y };
+      min = Math.min(min, segmentDistance(p, prev, q));
+      prev = q;
+    }
   }
   return min;
 }
@@ -164,12 +205,16 @@ export function findFreeSpot(graph: Graph, anchorId: string | null | undefined, 
     x: round(from.x + Math.cos(angle) * dist),
     y: round(from.y + Math.sin(angle) * dist),
   });
-  const pickBest = (cands: { p: Position; penalty: number }[]) => {
+  // Spots closer than this to a drawn connection are only used when nothing else is free.
+  const wantClear = FOOTPRINT[size];
+  const pickBest = (cands: { p: Position; penalty: number }[], minClear: number) => {
     let best: Position | undefined;
     let bestScore = -Infinity;
     for (const c of cands) {
       if (!isFree(graph, c.p, size)) continue;
-      const score = Math.min(edgeClearance(graph, c.p), 140) - c.penalty;
+      const clear = edgeClearance(graph, c.p);
+      if (clear < minClear) continue;
+      const score = Math.min(clear, 140) - c.penalty;
       if (score > bestScore) {
         bestScore = score;
         best = c.p;
@@ -206,7 +251,7 @@ export function findFreeSpot(graph: Graph, anchorId: string | null | undefined, 
         }
       }
     }
-    const best = pickBest(cands);
+    const best = pickBest(cands, wantClear) ?? pickBest(cands, 0);
     if (best) return best;
   }
 
@@ -216,14 +261,19 @@ export function findFreeSpot(graph: Graph, anchorId: string | null | undefined, 
   const baseAngle = dx === 0 && dy === 0 ? -Math.PI / 2 : Math.atan2(dy, dx);
   const baseDist = FOOTPRINT[anchor?.size ?? 'hub'] + FOOTPRINT[size] + (size === 'minor' ? 60 : 110);
   const step = (16 * Math.PI) / 180;
-  for (let ring = 0; ring < 10; ring++) {
+  const ringCands = (ring: number) => {
     const dist = baseDist + ring * 64;
     const cands: { p: Position; penalty: number }[] = [];
     for (let k = 0; k <= 11; k++) {
       for (const sign of k === 0 ? [1] : [1, -1]) cands.push({ p: at(baseAngle + sign * k * step, dist), penalty: k * 7 });
     }
-    const best = pickBest(cands);
-    if (best) return best;
+    return cands;
+  };
+  for (const minClear of [wantClear, 0]) {
+    for (let ring = 0; ring < 10; ring++) {
+      const best = pickBest(ringCands(ring), minClear);
+      if (best) return best;
+    }
   }
   return at(baseAngle, baseDist + 700);
 }

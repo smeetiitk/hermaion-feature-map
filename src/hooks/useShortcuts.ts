@@ -2,7 +2,7 @@ import { useReactFlow } from '@xyflow/react';
 import { useEffect } from 'react';
 import { openAddDialog, relayout } from '../lib/actions';
 import { fitAll } from '../lib/focus';
-import { useChat } from '../store/chatStore';
+import { copyContext } from '../lib/claude';
 import { useMap } from '../store/mapStore';
 import { useUi } from '../store/uiStore';
 
@@ -44,11 +44,18 @@ export function useShortcuts() {
         if (map.connect.active) return map.cancelConnect();
         if (map.search) return map.setSearch('');
         if (map.selectedId) return map.select(null);
-        if (ui.chatOpen) return ui.setChatOpen(false);
+        if (ui.claudeOpen) return ui.setClaudeOpen(false);
         return;
       }
 
       if (mod || e.altKey || isTyping(e.target)) return;
+
+      if (e.key === 'C' && e.shiftKey) {
+        e.preventDefault();
+        const node = map.selectedId ? map.graph?.nodes.find((n) => n.id === map.selectedId) : undefined;
+        void copyContext(node);
+        return;
+      }
 
       switch (key) {
         case '/':
@@ -57,8 +64,7 @@ export function useShortcuts() {
           break;
         case 'c':
           e.preventDefault();
-          if (!ui.chatOpen) useChat.getState().focusInput();
-          ui.toggleChat();
+          ui.toggleClaude();
           break;
         case 'n':
           e.preventDefault();

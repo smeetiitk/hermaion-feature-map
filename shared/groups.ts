@@ -1,4 +1,4 @@
-import type { GroupId } from './types';
+import type { GroupId } from './types.ts';
 
 export interface GroupMeta {
   id: GroupId;

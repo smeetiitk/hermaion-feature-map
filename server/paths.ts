@@ -6,5 +6,3 @@ const here = path.dirname(fileURLToPath(import.meta.url));
 export const ROOT_DIR = path.resolve(here, '..');
 export const DATA_DIR = path.join(ROOT_DIR, 'data');
 export const GRAPH_FILE = path.join(DATA_DIR, 'graph.json');
-export const SESSIONS_DIR = path.join(DATA_DIR, 'sessions');
-export const DIST_DIR = path.join(ROOT_DIR, 'dist');

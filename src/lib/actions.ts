@@ -1,7 +1,8 @@
 import type { ReactFlowInstance } from '@xyflow/react';
-import { getNode, removeFeature, sanitizeGraph } from '../../shared/graphOps';
-import { withLayout } from '../../shared/layout';
-import { GraphSchema } from '../../shared/types';
+import { getNode, removeFeature } from '../../shared/graphOps';
+import { formatGraph } from '../../shared/graphFormat';
+import { placeMissing } from '../../shared/layout';
+import { checkGraph, describeErrors } from '../../shared/validate';
 import { useMap } from '../store/mapStore';
 import { useUi } from '../store/uiStore';
 import { api } from './api';
@@ -55,7 +56,7 @@ export async function exportImage(rf: ReactFlowInstance) {
 export function exportJson() {
   const { graph } = useMap.getState();
   if (!graph) return;
-  downloadBlob(new Blob([JSON.stringify(graph, null, 2)], { type: 'application/json' }), `hermaion-feature-map-${stamp()}.json`);
+  downloadBlob(new Blob([formatGraph(graph)], { type: 'application/json' }), `hermaion-feature-map-${stamp()}.json`);
   toast.success('JSON exported');
 }
 
@@ -68,12 +69,9 @@ export function importJson(rf: ReactFlowInstance) {
     if (!file) return;
     try {
       const raw = JSON.parse(await file.text());
-      const parsed = GraphSchema.safeParse(raw);
-      if (!parsed.success) {
-        const issue = parsed.error.issues[0];
-        throw new Error(`Not a feature-map file (${issue.path.join('.') || 'root'}: ${issue.message})`);
-      }
-      const graph = withLayout(sanitizeGraph(parsed.data));
+      const check = checkGraph(raw);
+      if (!check.ok) throw new Error(`Not a valid feature-map file: ${describeErrors(check.errors, 2)}`);
+      const graph = placeMissing(check.graph);
       if (!graph.nodes.some((n) => n.size === 'hub')) throw new Error('The file has no hub bubble.');
       useMap.getState().commit(graph);
       useMap.getState().select(null);

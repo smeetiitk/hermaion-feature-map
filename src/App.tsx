@@ -2,8 +2,9 @@ import { ReactFlowProvider } from '@xyflow/react';
 import { useEffect } from 'react';
 import { Toaster } from 'sonner';
 import { FeatureCanvas } from './components/canvas/FeatureCanvas';
-import { ChatFab, ChatWindow } from './components/chat/ChatWindow';
+import { ClaudeFab, ClaudePanel } from './components/ClaudePanel';
 import { DetailPanel } from './components/DetailPanel';
+import { LiveSync } from './components/LiveSync';
 import { NodeDialog } from './components/NodeDialog';
 import { ConnectBanner, EmptyMapHint, ErrorScreen, LoadingScreen, ShortcutsDialog } from './components/Overlays';
 import { Brand, SaveStatus, ThemeToggle, Toolbar } from './components/toolbar/Toolbar';
@@ -41,8 +42,8 @@ function Workspace() {
 
       <DetailPanel />
       <EmptyMapHint />
-      <ChatFab />
-      <ChatWindow />
+      <ClaudeFab />
+      <ClaudePanel />
       <NodeDialog />
       <ShortcutsDialog />
     </div>
@@ -61,8 +62,9 @@ export default function App() {
 
   return (
     <ReactFlowProvider>
+      <LiveSync />
       {status === 'loading' && <LoadingScreen />}
-      {status === 'error' && <ErrorScreen message={loadError} onRetry={load} />}
+      {status === 'error' && <ErrorScreen error={loadError} onRetry={load} />}
       {status === 'ready' && <Workspace />}
       <Toaster
         theme={theme}

@@ -1,17 +1,23 @@
 import { promises as fs } from 'node:fs';
 import path from 'node:path';
 
-/** Write JSON atomically: write a temp file next to the target, then rename over it. */
-export async function writeJsonAtomic(file: string, value: unknown): Promise<void> {
+/** Write a file atomically: write a temp file next to the target, then rename over it. */
+export async function writeTextAtomic(file: string, text: string): Promise<void> {
   await fs.mkdir(path.dirname(file), { recursive: true });
   const tmp = `${file}.${process.pid}.${Date.now()}.tmp`;
-  await fs.writeFile(tmp, JSON.stringify(value, null, 2), 'utf8');
-  await fs.rename(tmp, file);
+  await fs.writeFile(tmp, text, 'utf8');
+  try {
+    await fs.rename(tmp, file);
+  } catch (err) {
+    await fs.rm(tmp, { force: true });
+    throw err;
+  }
 }
 
-export async function readJson<T = unknown>(file: string): Promise<T | undefined> {
+/** The file's text, or undefined when it doesn't exist. */
+export async function readText(file: string): Promise<string | undefined> {
   try {
-    return JSON.parse(await fs.readFile(file, 'utf8')) as T;
+    return await fs.readFile(file, 'utf8');
   } catch (err) {
     if ((err as NodeJS.ErrnoException).code === 'ENOENT') return undefined;
     throw err;

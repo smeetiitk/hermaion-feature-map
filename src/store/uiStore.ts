@@ -22,20 +22,20 @@ function applyTheme(theme: Theme) {
 
 interface UiState {
   theme: Theme;
-  chatOpen: boolean;
+  claudeOpen: boolean;
   shortcutsOpen: boolean;
   /** Bumped to ask the search box to take focus. */
   searchFocusTick: number;
   toggleTheme: () => void;
-  setChatOpen: (open: boolean) => void;
-  toggleChat: () => void;
+  setClaudeOpen: (open: boolean) => void;
+  toggleClaude: () => void;
   setShortcutsOpen: (open: boolean) => void;
   focusSearch: () => void;
 }
 
 export const useUi = create<UiState>((set, get) => ({
   theme: readTheme(),
-  chatOpen: false,
+  claudeOpen: false,
   shortcutsOpen: false,
   searchFocusTick: 0,
   toggleTheme: () => {
@@ -43,8 +43,8 @@ export const useUi = create<UiState>((set, get) => ({
     applyTheme(theme);
     set({ theme });
   },
-  setChatOpen: (open) => set({ chatOpen: open }),
-  toggleChat: () => set({ chatOpen: !get().chatOpen }),
+  setClaudeOpen: (open) => set({ claudeOpen: open }),
+  toggleClaude: () => set({ claudeOpen: !get().claudeOpen }),
   setShortcutsOpen: (open) => set({ shortcutsOpen: open }),
   focusSearch: () => set({ searchFocusTick: get().searchFocusTick + 1 }),
 }));

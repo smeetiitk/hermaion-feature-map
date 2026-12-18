@@ -34,14 +34,20 @@ export const FeatureNodeSchema = z.object({
 });
 export type FeatureNode = z.infer<typeof FeatureNodeSchema>;
 
-export const FeatureEdgeSchema = z.object({
-  id: z.string().min(1).max(200),
-  source: z.string().min(1),
-  target: z.string().min(1),
-  kind: z.enum(EDGE_KINDS),
-  label: z.string().max(40).optional(),
-});
-export type FeatureEdge = z.infer<typeof FeatureEdgeSchema>;
+/**
+ * Hand-edit friendly: `id` defaults to "source->target" and `kind` to "link", so a
+ * connection in data/graph.json can be as short as { "source": "a", "target": "b" }.
+ */
+export const FeatureEdgeSchema = z
+  .object({
+    id: z.string().min(1).max(200).optional(),
+    source: z.string().min(1),
+    target: z.string().min(1),
+    kind: z.enum(EDGE_KINDS).default('link'),
+    label: z.string().max(40).optional(),
+  })
+  .transform((e) => ({ ...e, id: e.id ?? `${e.source}->${e.target}` }));
+export type FeatureEdge = z.output<typeof FeatureEdgeSchema>;
 
 export const GraphSchema = z.object({
   version: z.number().int().nonnegative().default(1),
@@ -50,50 +56,3 @@ export const GraphSchema = z.object({
   edges: z.array(FeatureEdgeSchema).max(5000),
 });
 export type Graph = z.infer<typeof GraphSchema>;
-
-/* ---------- chat ---------- */
-
-export type ActionKind = 'added' | 'connected' | 'updated' | 'removed';
-
-export interface ChatAction {
-  kind: ActionKind;
-  /** Node the action is about (for "connected": the source). */
-  nodeId: string;
-  label: string;
-  /** Human-readable detail, e.g. "connected to Add-ons". */
-  detail?: string;
-  /** Other nodes touched by this action (e.g. connection targets). */
-  relatedIds?: string[];
-}
-
-export type ChatPart = { type: 'text'; text: string } | { type: 'action'; action: ChatAction };
-
-export interface ChatMessage {
-  id: string;
-  role: 'user' | 'assistant';
-  parts: ChatPart[];
-  createdAt: string;
-  /** For user messages: the bubble that was in focus. */
-  focus?: { id: string; label: string };
-  /** For assistant messages: set when the turn failed or was stopped. */
-  status?: 'error' | 'stopped';
-  error?: string;
-}
-
-export const ChatRequestSchema = z.object({
-  sessionId: z.string().regex(/^[a-zA-Z0-9-]{8,64}$/),
-  message: z.string().trim().min(1).max(8000),
-  graph: GraphSchema,
-  focusNodeId: z.string().max(80).nullish(),
-});
-export type ChatRequest = z.infer<typeof ChatRequestSchema>;
-
-/** Server-sent events emitted by POST /chat. */
-export type ChatStreamEvent =
-  | { type: 'start'; messageId: string }
-  | { type: 'status'; status: 'thinking' | 'writing' | 'tool'; tool?: string }
-  | { type: 'text'; text: string }
-  | { type: 'action'; action: ChatAction }
-  | { type: 'graph_changed'; version: number; touchedIds: string[] }
-  | { type: 'done'; message: ChatMessage }
-  | { type: 'error'; error: string; message?: ChatMessage };

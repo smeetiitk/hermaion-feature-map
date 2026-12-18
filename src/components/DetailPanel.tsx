@@ -1,16 +1,16 @@
 import { useReactFlow } from '@xyflow/react';
 import { AnimatePresence, motion, useDragControls, type PanInfo } from 'framer-motion';
-import { ArrowDownRight, ArrowUpRight, CornerLeftUp, Pencil, Sparkles, Trash2, Unlink, X } from 'lucide-react';
+import { ArrowDownRight, ArrowUpRight, Copy, CornerLeftUp, Pencil, Sparkles, Trash2, Unlink, X } from 'lucide-react';
 import { useMemo } from 'react';
 import { GROUPS } from '../../shared/groups';
 import { disconnect } from '../../shared/graphOps';
 import type { FeatureNode } from '../../shared/types';
 import { useMediaQuery } from '../hooks/useMediaQuery';
 import { deleteNode } from '../lib/actions';
+import { copyContext } from '../lib/claude';
 import { focusNode, PANEL_WIDTH } from '../lib/focus';
 import { iconFor } from '../lib/icons';
 import { toast } from '../lib/toast';
-import { useChat } from '../store/chatStore';
 import { useMap } from '../store/mapStore';
 import { useUi } from '../store/uiStore';
 import { Button, cn, GroupDot, IconButton } from './ui/primitives';
@@ -63,7 +63,7 @@ export function DetailPanel() {
   const rf = useReactFlow();
   const graph = useMap((s) => s.graph);
   const selectedId = useMap((s) => s.selectedId);
-  const chatOpen = useUi((s) => s.chatOpen);
+  const claudeOpen = useUi((s) => s.claudeOpen);
   const isMobile = useMediaQuery('(max-width: 767px)');
   const dragControls = useDragControls();
   const node = selectedId ? graph?.nodes.find((n) => n.id === selectedId) : undefined;
@@ -87,14 +87,6 @@ export function DetailPanel() {
   }, [graph, node]);
 
   const close = () => useMap.getState().select(null);
-  const askClaude = () => {
-    if (!node) return;
-    const chat = useChat.getState();
-    chat.dismissFocus(null);
-    if (!chat.streaming) chat.setDraft(`Tell me about “${node.label}”: what it involves, why it matters, and how it connects to the rest of the map.`);
-    useUi.getState().setChatOpen(true);
-    chat.focusInput();
-  };
   const unlink = (other: FeatureNode) => {
     const s = useMap.getState();
     if (!s.graph || !node) return;
@@ -106,7 +98,7 @@ export function DetailPanel() {
     if (info.offset.y > 90 || info.velocity.y > 600) close();
   };
 
-  const visible = !!node && !(isMobile && chatOpen);
+  const visible = !!node && !(isMobile && claudeOpen);
   const color = node ? (node.size === 'hub' ? '#8b7cf6' : GROUPS[node.group].color) : '#8b7cf6';
   const Icon = node ? iconFor(node) : Sparkles;
 
@@ -201,8 +193,8 @@ export function DetailPanel() {
           </div>
 
           <div className="shrink-0 border-t border-line p-3">
-            <Button variant="primary" className="w-full" onClick={askClaude}>
-              <Sparkles className="size-4" /> Ask Claude about this
+            <Button variant="primary" className="w-full" onClick={() => void copyContext(node)} title={`Copies “About bubble ${node.id} (${node.label}): ”`}>
+              <Copy className="size-4" /> Copy context for Claude Code
             </Button>
             <div className="mt-2 flex gap-2">
               <Button className="flex-1" onClick={() => useMap.getState().openDialog({ mode: 'edit', id: node.id })}>

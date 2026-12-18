@@ -1,8 +1,8 @@
 import { useReactFlow } from '@xyflow/react';
 import { AnimatePresence, motion } from 'framer-motion';
-import { Cable, Plus, RefreshCw, RotateCcw, X } from 'lucide-react';
+import { Cable, FileWarning, LoaderCircle, Plus, RefreshCw, RotateCcw, X } from 'lucide-react';
 import { resetToSeed, openAddDialog } from '../lib/actions';
-import { useMap } from '../store/mapStore';
+import { useMap, type FileProblem } from '../store/mapStore';
 import { useUi } from '../store/uiStore';
 import { MOD } from './toolbar/Toolbar';
 import { Button, Kbd } from './ui/primitives';
@@ -53,7 +53,7 @@ export function EmptyMapHint() {
           className="glass pointer-events-auto absolute bottom-24 left-1/2 w-[min(420px,calc(100vw-32px))] -translate-x-1/2 rounded-2xl p-5 text-center"
         >
           <h3 className="text-[15px] font-semibold">The map is empty</h3>
-          <p className="mt-1 text-[13px] text-muted">Add your first bubble, ask Claude for ideas, or bring back the original map.</p>
+          <p className="mt-1 text-[13px] text-muted">Add your first bubble, ask Claude Code for ideas, or bring back the original map.</p>
           <div className="mt-4 flex justify-center gap-2">
             <Button variant="primary" onClick={openAddDialog}>
               <Plus className="size-4" /> Add bubble
@@ -81,7 +81,40 @@ export function LoadingScreen() {
   );
 }
 
-export function ErrorScreen({ message, onRetry }: { message?: string; onRetry: () => void }) {
+export function ErrorScreen({ error, onRetry }: { error?: FileProblem & { kind: 'file' | 'server' }; onRetry: () => void }) {
+  const live = useMap((s) => s.live === 'live');
+  if (error?.kind === 'file') {
+    const details = error.details.length ? error.details : [error.message];
+    return (
+      <div className="flex h-full items-center justify-center p-6">
+        <div className="glass w-full max-w-md rounded-2xl p-6">
+          <div className="mb-3 flex size-10 items-center justify-center rounded-full bg-[rgba(255,107,91,0.14)] text-coral">
+            <FileWarning className="size-5" />
+          </div>
+          <h2 className="text-[15px] font-semibold">data/graph.json has problems</h2>
+          <ul className="scrollbar-thin mt-2 max-h-48 list-disc space-y-1 overflow-y-auto pl-4 font-mono text-[12px] leading-relaxed text-muted">
+            {details.slice(0, 12).map((d) => (
+              <li key={d} className="break-words">
+                {d}
+              </li>
+            ))}
+          </ul>
+          <p className="mt-3 text-[12.5px] leading-relaxed text-subtle">
+            Fix the file (or ask Claude Code to). <code className="font-mono">npm run validate</code> lists the same problems.
+          </p>
+          <div className="mt-4 flex items-center justify-between gap-3">
+            <span className="flex items-center gap-1.5 text-[12px] text-subtle">
+              {live && <LoaderCircle className="size-3.5 animate-spin" />}
+              {live ? 'The map loads as soon as the file is valid' : 'Not connected to the dev server'}
+            </span>
+            <Button onClick={onRetry}>
+              <RefreshCw className="size-3.5" /> Retry
+            </Button>
+          </div>
+        </div>
+      </div>
+    );
+  }
   return (
     <div className="flex h-full items-center justify-center p-6">
       <div className="glass w-full max-w-sm rounded-2xl p-6 text-center">
@@ -89,7 +122,7 @@ export function ErrorScreen({ message, onRetry }: { message?: string; onRetry: (
           <RefreshCw className="size-5" />
         </div>
         <h2 className="text-[15px] font-semibold">Couldn't load the map</h2>
-        <p className="mt-1.5 text-[13px] leading-relaxed text-muted">{message ?? 'The API server did not respond.'}</p>
+        <p className="mt-1.5 text-[13px] leading-relaxed text-muted">{error?.message ?? 'The dev server did not respond.'}</p>
         <p className="mt-1 text-[12px] text-subtle">
           Make sure <code>npm run dev</code> is running, then retry.
         </p>
@@ -103,7 +136,8 @@ export function ErrorScreen({ message, onRetry }: { message?: string; onRetry: (
 
 const SHORTCUTS: Array<[string[], string]> = [
   [['/'], 'Search bubbles'],
-  [['C'], 'Open or close chat'],
+  [['C'], 'Open or close the Claude Code panel'],
+  [['⇧', 'C'], 'Copy context for Claude Code'],
   [['N'], 'Add a bubble'],
   [['K'], 'Connect two bubbles'],
   [['F'], 'Fit the map to the screen'],

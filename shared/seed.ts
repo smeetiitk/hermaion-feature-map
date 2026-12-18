@@ -1,6 +1,6 @@
-import { edgeId } from './graphOps';
-import { withLayout } from './layout';
-import type { FeatureEdge, FeatureGroupId, FeatureNode, Graph } from './types';
+import { edgeId } from './graphOps.ts';
+import { placeMissing } from './layout.ts';
+import type { FeatureEdge, FeatureGroupId, FeatureNode, Graph } from './types.ts';
 
 type MinorSeed = [id: string, label: string, icon: string, description: string];
 interface MajorSeed {
@@ -221,5 +221,5 @@ export function buildSeedGraph(): Graph {
   for (const [s, t] of CROSS_LINKS) edges.push({ id: edgeId(s, t), source: s, target: t, kind: 'link' });
   for (const [s, t] of UPSELL) edges.push({ id: edgeId(s, t), source: s, target: t, kind: 'upsell', label: 'Upsell' });
 
-  return withLayout({ version: 1, updatedAt: new Date().toISOString(), nodes, edges }, true);
+  return placeMissing({ version: 1, nodes, edges });
 }

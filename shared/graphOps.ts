@@ -1,5 +1,5 @@
-import { findFreeSpot, findHub } from './layout';
-import type { EdgeKind, FeatureEdge, FeatureGroupId, FeatureNode, Graph } from './types';
+import { findFreeSpot, findHub } from './layout.ts';
+import type { EdgeKind, FeatureEdge, FeatureGroupId, FeatureNode, Graph } from './types.ts';
 
 export class GraphOpError extends Error {}
 

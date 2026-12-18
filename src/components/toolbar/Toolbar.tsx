@@ -1,7 +1,7 @@
 import { useReactFlow } from '@xyflow/react';
 import { AnimatePresence, motion } from 'framer-motion';
 import {
-  Cable, Check, CloudAlert, Download, FileJson, Filter, ImageDown, Keyboard, LoaderCircle, Maximize, Moon,
+  Cable, Check, CloudAlert, Download, FileJson, FileWarning, Filter, ImageDown, Keyboard, LoaderCircle, Maximize, Moon,
   MoreHorizontal, Orbit, Plus, Redo2, RotateCcw, Search, Sun, Undo2, Upload,
 } from 'lucide-react';
 import { useState } from 'react';
@@ -183,9 +183,27 @@ export function Toolbar() {
 
 export function SaveStatus() {
   const saveState = useMap((s) => s.saveState);
+  const fileError = useMap((s) => s.fileError);
+  const live = useMap((s) => s.live);
+  if (fileError) {
+    return (
+      <button
+        type="button"
+        onClick={() => useUi.getState().setClaudeOpen(true)}
+        title={fileError.message}
+        className="flex h-8 items-center gap-1.5 rounded-lg px-2 text-[12px] text-[#ff7a6b] hover:bg-hover"
+      >
+        <FileWarning className="size-3.5" /> graph.json has errors
+      </button>
+    );
+  }
   if (saveState === 'idle') return null;
   return (
-    <div className="flex h-8 items-center gap-1.5 px-2 text-[12px] text-subtle" aria-live="polite">
+    <div
+      className="flex h-8 items-center gap-1.5 px-2 text-[12px] text-subtle"
+      aria-live="polite"
+      title={live === 'live' ? 'Saved to data/graph.json, and watching it for changes' : 'Saved to data/graph.json (live updates are off)'}
+    >
       {saveState === 'saving' && (
         <>
           <LoaderCircle className="size-3.5 animate-spin" /> Saving

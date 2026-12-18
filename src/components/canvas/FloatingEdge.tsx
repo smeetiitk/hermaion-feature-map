@@ -1,5 +1,6 @@
 import { EdgeLabelRenderer, useInternalNode, type Edge, type EdgeProps, type InternalNode } from '@xyflow/react';
 import { memo } from 'react';
+import { edgeControlPoint } from '../../../shared/edgeCurve';
 import type { EdgeKind } from '../../../shared/types';
 
 export interface FlowEdgeData extends Record<string, unknown> {
@@ -20,8 +21,6 @@ function centerOf(n: InternalNode) {
   return { x: n.internals.positionAbsolute.x + w / 2, y: n.internals.positionAbsolute.y + h / 2, r: Math.min(w, h) / 2 };
 }
 
-const BEND: Record<EdgeKind, number> = { tree: 0.06, link: 0.2, upsell: 0.16 };
-
 /** Quadratic curve between two circles, trimmed so it starts and ends on their rims. */
 export function edgeGeometry(
   s: { x: number; y: number; r: number },
@@ -29,26 +28,7 @@ export function edgeGeometry(
   kind: EdgeKind,
   hub: { x: number; y: number },
 ) {
-  const dx = t.x - s.x;
-  const dy = t.y - s.y;
-  const dist = Math.hypot(dx, dy) || 1;
-  const mx = (s.x + t.x) / 2;
-  const my = (s.y + t.y) / 2;
-  const px = -dy / dist;
-  const py = dx / dist;
-  const off = dist * BEND[kind];
-
-  let sign = 1;
-  if (kind !== 'tree') {
-    // Bow toward the hub so cross-links arc through the open inner ring, unless that
-    // would run the curve into the hub itself.
-    sign = (hub.x - mx) * px + (hub.y - my) * py >= 0 ? 1 : -1;
-    const apexX = mx + px * sign * off * 0.5;
-    const apexY = my + py * sign * off * 0.5;
-    if (Math.hypot(apexX - hub.x, apexY - hub.y) < 175) sign = -sign;
-  }
-  const cx = mx + px * sign * off;
-  const cy = my + py * sign * off;
+  const { x: cx, y: cy } = edgeControlPoint(s, t, kind, hub);
 
   const along = (from: { x: number; y: number }, by: number) => {
     const vx = cx - from.x;

@@ -1,7 +1,14 @@
 import type { ReactFlowInstance } from '@xyflow/react';
 import { useMap } from '../store/mapStore';
+import { useUi } from '../store/uiStore';
 
 export const PANEL_WIDTH = 372;
+export const CLAUDE_PANEL_WIDTH = 360;
+
+/** Width on the right of a desktop screen covered by the detail panel and the Claude Code panel. */
+function rightCover(withDetail: boolean) {
+  return (withDetail ? PANEL_WIDTH + 12 : 0) + (useUi.getState().claudeOpen ? CLAUDE_PANEL_WIDTH + 12 : 0);
+}
 
 /** Select a bubble and glide the camera to it (leaving room for the detail panel). */
 export function focusNode(rf: ReactFlowInstance, id: string, opts: { select?: boolean; pulse?: boolean; minZoom?: number } = {}) {
@@ -12,7 +19,7 @@ export function focusNode(rf: ReactFlowInstance, id: string, opts: { select?: bo
   if (opts.pulse) state.pulse([id]);
   const zoom = Math.max(rf.getZoom(), opts.minZoom ?? 0.85);
   const desktop = window.matchMedia('(min-width: 768px)').matches;
-  const offsetX = desktop && (opts.select ?? true) ? PANEL_WIDTH / 2 / zoom : 0;
+  const offsetX = desktop ? rightCover(opts.select ?? true) / 2 / zoom : 0;
   const offsetY = !desktop && (opts.select ?? true) ? (window.innerHeight * 0.22) / zoom : 0;
   rf.setCenter(node.position.x + offsetX, node.position.y + offsetY, { zoom, duration: 650 });
 }
@@ -42,10 +49,11 @@ export function revealNode(rf: ReactFlowInstance, id: string) {
   if (!node?.position) return;
   const desktop = window.matchMedia('(min-width: 768px)').matches;
   const p = rf.flowToScreenPosition(node.position);
-  const covered = desktop ? p.x > window.innerWidth - PANEL_WIDTH - 90 : p.y > window.innerHeight * 0.4;
+  const cover = rightCover(true);
+  const covered = desktop ? p.x > window.innerWidth - cover - 90 : p.y > window.innerHeight * 0.4;
   if (!covered) return;
   const zoom = desktop ? rf.getZoom() : Math.max(rf.getZoom(), 0.55);
-  const offsetX = desktop ? PANEL_WIDTH / 2 / zoom : 0;
+  const offsetX = desktop ? cover / 2 / zoom : 0;
   const offsetY = desktop ? 0 : (window.innerHeight * 0.22) / zoom;
   rf.setCenter(node.position.x + offsetX, node.position.y + offsetY, { zoom, duration: 550 });
 }
