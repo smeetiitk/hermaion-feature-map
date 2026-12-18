@@ -1,0 +1,521 @@
+@import 'tailwindcss';
+@import '@xyflow/react/dist/base.css';
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme inline {
+  --font-sans: 'Inter Variable', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --color-canvas: var(--canvas);
+  --color-panel: var(--panel);
+  --color-panel-solid: var(--panel-solid);
+  --color-elevated: var(--elevated);
+  --color-line: var(--line);
+  --color-line-strong: var(--line-strong);
+  --color-fg: var(--fg);
+  --color-muted: var(--muted);
+  --color-subtle: var(--subtle);
+  --color-hover: var(--hover);
+  --color-accent: #8b7cf6;
+  --color-coral: #ff6b5b;
+  --color-violet: #8b7cf6;
+  --color-teal: #2dd4bf;
+}
+
+:root {
+  --canvas: #f5f5f7;
+  --panel: rgba(255, 255, 255, 0.74);
+  --panel-solid: #ffffff;
+  --elevated: rgba(255, 255, 255, 0.92);
+  --line: rgba(15, 18, 28, 0.08);
+  --line-strong: rgba(15, 18, 28, 0.14);
+  --fg: #0d0e12;
+  --muted: #5d6270;
+  --subtle: #8a8f9b;
+  --hover: rgba(15, 18, 28, 0.05);
+  --shadow: 0 1px 0 rgba(255, 255, 255, 0.8) inset, 0 12px 40px -12px rgba(16, 18, 30, 0.22), 0 2px 6px -2px rgba(16, 18, 30, 0.08);
+  --edge: rgba(35, 40, 56, 0.22);
+  --dots: rgba(15, 18, 28, 0.11);
+  --label-halo: #f5f5f7;
+  color-scheme: light;
+}
+
+.dark {
+  --canvas: #08090b;
+  --panel: rgba(18, 19, 23, 0.72);
+  --panel-solid: #121317;
+  --elevated: rgba(26, 27, 32, 0.92);
+  --line: rgba(255, 255, 255, 0.075);
+  --line-strong: rgba(255, 255, 255, 0.13);
+  --fg: #ededf0;
+  --muted: #9a9ca5;
+  --subtle: #6b6e78;
+  --hover: rgba(255, 255, 255, 0.06);
+  --shadow: 0 1px 0 rgba(255, 255, 255, 0.05) inset, 0 16px 48px -12px rgba(0, 0, 0, 0.7), 0 2px 8px -2px rgba(0, 0, 0, 0.5);
+  --edge: rgba(255, 255, 255, 0.16);
+  --dots: rgba(255, 255, 255, 0.07);
+  --label-halo: #08090b;
+  color-scheme: dark;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+  margin: 0;
+  overflow: hidden;
+  overscroll-behavior: none;
+}
+
+body {
+  background: var(--canvas);
+  color: var(--fg);
+  font-family: var(--font-sans);
+  font-feature-settings: 'cv11', 'ss01', 'ss03';
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+}
+
+::selection {
+  background: rgba(139, 124, 246, 0.35);
+}
+
+@utility glass {
+  background: var(--panel);
+  border: 1px solid var(--line);
+  box-shadow: var(--shadow);
+  backdrop-filter: blur(20px) saturate(160%);
+  -webkit-backdrop-filter: blur(20px) saturate(160%);
+}
+
+@utility scrollbar-thin {
+  scrollbar-width: thin;
+  scrollbar-color: var(--line-strong) transparent;
+}
+
+@utility focus-ring {
+  outline: none;
+  &:focus-visible {
+    box-shadow: 0 0 0 2px var(--canvas), 0 0 0 4px rgba(139, 124, 246, 0.7);
+  }
+}
+
+/* ---------- canvas backdrop ---------- */
+
+.canvas-glow {
+  background:
+    radial-gradient(60% 50% at 50% 45%, rgba(139, 124, 246, 0.09), transparent 70%),
+    radial-gradient(40% 35% at 70% 70%, rgba(45, 212, 191, 0.05), transparent 70%),
+    radial-gradient(40% 35% at 30% 25%, rgba(255, 107, 91, 0.05), transparent 70%);
+}
+:root:not(.dark) .canvas-glow {
+  background:
+    radial-gradient(60% 50% at 50% 45%, rgba(139, 124, 246, 0.08), transparent 70%),
+    radial-gradient(40% 35% at 70% 70%, rgba(45, 212, 191, 0.06), transparent 70%);
+}
+
+/* ---------- React Flow overrides ---------- */
+
+.react-flow {
+  --xy-background-color: transparent;
+  --xy-node-border-radius: 999px;
+}
+.react-flow__pane {
+  cursor: default;
+}
+.react-flow__pane.dragging {
+  cursor: grabbing;
+}
+.connect-mode .react-flow__node {
+  cursor: crosshair;
+}
+.react-flow__node {
+  transition: opacity 260ms ease, filter 260ms ease;
+}
+.react-flow__node.is-dimmed {
+  opacity: 0.16;
+  filter: saturate(0.4);
+}
+.react-flow__edge {
+  transition: opacity 260ms ease;
+}
+.react-flow__edge.is-dimmed {
+  opacity: 0.08;
+}
+.react-flow__edge-path {
+  transition: stroke 200ms ease, stroke-width 200ms ease;
+}
+.react-flow__handle.hidden-handle {
+  opacity: 0;
+  width: 1px;
+  height: 1px;
+  min-width: 0;
+  min-height: 0;
+  border: 0;
+  top: 50%;
+  left: 50%;
+  pointer-events: none;
+}
+.react-flow__minimap {
+  border-radius: 14px;
+  overflow: hidden;
+}
+.react-flow__minimap-svg {
+  display: block;
+}
+.react-flow__attribution {
+  background: transparent !important;
+  font-size: 9px;
+  opacity: 0.45;
+  padding: 2px 6px;
+}
+.react-flow__attribution a {
+  color: var(--color-subtle) !important;
+}
+
+/* ---------- bubbles ---------- */
+
+.bubble {
+  --c: #8b7cf6;
+  position: relative;
+  border-radius: 9999px;
+  display: grid;
+  place-items: center;
+  text-align: center;
+  user-select: none;
+}
+
+.bubble-major {
+  width: 140px;
+  height: 140px;
+  color: var(--fg);
+  background:
+    radial-gradient(120% 120% at 28% 18%, color-mix(in srgb, var(--c) 34%, transparent), transparent 58%),
+    radial-gradient(100% 100% at 50% 100%, color-mix(in srgb, var(--c) 14%, transparent), transparent 70%),
+    color-mix(in srgb, var(--panel-solid) 92%, var(--c));
+  border: 1px solid color-mix(in srgb, var(--c) 48%, transparent);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.09),
+    0 0 0 4px color-mix(in srgb, var(--c) 7%, transparent),
+    0 18px 50px -18px color-mix(in srgb, var(--c) 70%, transparent);
+  transition: transform 220ms cubic-bezier(0.2, 0.8, 0.2, 1), box-shadow 220ms ease, border-color 220ms ease;
+}
+:root:not(.dark) .bubble-major {
+  background:
+    radial-gradient(120% 120% at 28% 18%, color-mix(in srgb, var(--c) 26%, transparent), transparent 60%),
+    color-mix(in srgb, #ffffff 90%, var(--c));
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.9),
+    0 0 0 4px color-mix(in srgb, var(--c) 9%, transparent),
+    0 16px 40px -18px color-mix(in srgb, var(--c) 60%, transparent);
+}
+.react-flow__node:hover .bubble-major {
+  transform: scale(1.035);
+  border-color: color-mix(in srgb, var(--c) 75%, transparent);
+}
+.react-flow__node.selected .bubble-major,
+.bubble.is-source.bubble-major {
+  border-color: var(--c);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.12),
+    0 0 0 2px var(--c),
+    0 0 0 8px color-mix(in srgb, var(--c) 16%, transparent),
+    0 22px 60px -14px color-mix(in srgb, var(--c) 85%, transparent);
+}
+.bubble-major .icon {
+  color: color-mix(in srgb, var(--c) 85%, white);
+}
+:root:not(.dark) .bubble-major .icon {
+  color: color-mix(in srgb, var(--c) 80%, black);
+}
+
+.bubble-minor {
+  width: 70px;
+  height: 70px;
+  background: color-mix(in srgb, var(--c-light) 13%, var(--panel-solid));
+  border: 1px solid color-mix(in srgb, var(--c-light) 38%, transparent);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.07),
+    0 10px 28px -14px color-mix(in srgb, var(--c) 70%, transparent);
+  transition: transform 220ms cubic-bezier(0.2, 0.8, 0.2, 1), box-shadow 220ms ease, border-color 220ms ease;
+}
+:root:not(.dark) .bubble-minor {
+  background: color-mix(in srgb, var(--c-light) 22%, #ffffff);
+  border-color: color-mix(in srgb, var(--c) 40%, transparent);
+}
+.bubble-minor .icon {
+  color: var(--c-light);
+}
+:root:not(.dark) .bubble-minor .icon {
+  color: color-mix(in srgb, var(--c) 78%, black);
+}
+.react-flow__node:hover .bubble-minor {
+  transform: scale(1.06);
+  border-color: color-mix(in srgb, var(--c-light) 70%, transparent);
+}
+.react-flow__node.selected .bubble-minor,
+.bubble.is-source.bubble-minor {
+  border-color: var(--c-light);
+  box-shadow:
+    0 0 0 2px var(--c-light),
+    0 0 0 7px color-mix(in srgb, var(--c) 18%, transparent),
+    0 12px 32px -10px color-mix(in srgb, var(--c) 80%, transparent);
+}
+.minor-label {
+  position: absolute;
+  top: calc(100% + 8px);
+  left: 50%;
+  transform: translateX(-50%);
+  width: 124px;
+  font-size: 11.5px;
+  line-height: 1.3;
+  font-weight: 500;
+  letter-spacing: -0.005em;
+  color: var(--fg);
+  opacity: 0.86;
+  text-align: center;
+  text-shadow:
+    0 0 3px var(--label-halo),
+    0 0 6px var(--label-halo),
+    0 0 10px var(--label-halo);
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  pointer-events: none;
+}
+.react-flow__node.selected .minor-label {
+  opacity: 1;
+  font-weight: 600;
+}
+
+/* hub */
+.bubble-hub {
+  width: 196px;
+  height: 196px;
+}
+.hub-ring {
+  position: absolute;
+  inset: 0;
+  border-radius: 9999px;
+  background: conic-gradient(from 0deg, #ff6b5b, #fbbf24, #2dd4bf, #38bdf8, #8b7cf6, #ff6b5b);
+  animation: spin 14s linear infinite;
+}
+.hub-glow {
+  position: absolute;
+  inset: -18px;
+  border-radius: 9999px;
+  background: conic-gradient(from 0deg, #ff6b5b, #fbbf24, #2dd4bf, #38bdf8, #8b7cf6, #ff6b5b);
+  filter: blur(34px);
+  opacity: 0.38;
+  animation: spin 14s linear infinite;
+}
+:root:not(.dark) .hub-glow {
+  opacity: 0.28;
+}
+.hub-core {
+  position: absolute;
+  inset: 3px;
+  border-radius: 9999px;
+  background:
+    radial-gradient(90% 90% at 30% 20%, rgba(139, 124, 246, 0.22), transparent 60%),
+    radial-gradient(80% 80% at 80% 90%, rgba(45, 212, 191, 0.12), transparent 60%),
+    var(--panel-solid);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08);
+  display: grid;
+  place-items: center;
+}
+.react-flow__node.selected .hub-glow {
+  opacity: 0.62;
+}
+.react-flow__node:hover .hub-ring,
+.react-flow__node:hover .hub-glow {
+  animation-duration: 6s;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* pulse ring for new / changed bubbles */
+.pulse-ring {
+  position: absolute;
+  inset: -2px;
+  border-radius: 9999px;
+  border: 2px solid var(--c-light, var(--c));
+  pointer-events: none;
+  animation: pulse-ring 1.4s cubic-bezier(0.2, 0.7, 0.3, 1) 3 forwards;
+}
+@keyframes pulse-ring {
+  0% {
+    transform: scale(1);
+    opacity: 0.9;
+  }
+  100% {
+    transform: scale(1.75);
+    opacity: 0;
+  }
+}
+
+/* ---------- edges ---------- */
+
+.edge-flow {
+  stroke-dasharray: 5 9;
+  animation: edge-flow 0.9s linear infinite;
+  fill: none;
+  pointer-events: none;
+}
+.edge-flow.slow {
+  animation-duration: 2.4s;
+}
+@keyframes edge-flow {
+  from {
+    stroke-dashoffset: 28;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+/* ---------- chat markdown ---------- */
+
+.md {
+  font-size: 13.5px;
+  line-height: 1.6;
+  color: var(--fg);
+  overflow-wrap: anywhere;
+}
+.md :where(p, ul, ol) {
+  margin: 0;
+}
+.md > * + * {
+  margin-top: 0.65em;
+}
+.md li > :where(ul, ol) {
+  margin-top: 0.25em;
+}
+.md strong {
+  font-weight: 600;
+}
+.md em {
+  color: var(--muted);
+}
+.md ul,
+.md ol {
+  padding-left: 1.15em;
+}
+.md ul {
+  list-style: disc;
+}
+.md ol {
+  list-style: decimal;
+}
+.md li + li {
+  margin-top: 0.25em;
+}
+.md li::marker {
+  color: var(--subtle);
+}
+.md h1,
+.md h2,
+.md h3,
+.md h4 {
+  font-size: 13.5px;
+  font-weight: 650;
+  margin: 0.9em 0 0.2em;
+}
+.md code {
+  font-size: 12px;
+  padding: 0.12em 0.35em;
+  border-radius: 6px;
+  background: var(--hover);
+  border: 1px solid var(--line);
+}
+.md pre {
+  padding: 10px 12px;
+  border-radius: 10px;
+  background: var(--hover);
+  overflow-x: auto;
+}
+.md pre code {
+  background: none;
+  border: 0;
+  padding: 0;
+}
+.md a {
+  color: #a99dff;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+:root:not(.dark) .md a {
+  color: #6b5ce7;
+}
+.md blockquote {
+  border-left: 2px solid var(--line-strong);
+  padding-left: 10px;
+  color: var(--muted);
+}
+.md table {
+  border-collapse: collapse;
+  font-size: 12.5px;
+  display: block;
+  overflow-x: auto;
+}
+.md th,
+.md td {
+  border: 1px solid var(--line);
+  padding: 4px 8px;
+  text-align: left;
+}
+.md hr {
+  border: 0;
+  border-top: 1px solid var(--line);
+}
+
+.md-streaming > :last-child:not(ul):not(ol):not(pre):not(table)::after,
+.md-streaming > :is(ul, ol):last-child > li:last-child::after {
+  content: '';
+  display: inline-block;
+  width: 7px;
+  height: 14px;
+  margin-left: 2px;
+  vertical-align: -2px;
+  border-radius: 2px;
+  background: currentColor;
+  opacity: 0.6;
+  animation: blink 1s steps(2) infinite;
+}
+@keyframes blink {
+  50% {
+    opacity: 0;
+  }
+}
+
+.shimmer-text {
+  background: linear-gradient(90deg, var(--subtle) 0%, var(--fg) 50%, var(--subtle) 100%);
+  background-size: 200% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: shimmer 1.8s linear infinite;
+}
+@keyframes shimmer {
+  from {
+    background-position: 100% 0;
+  }
+  to {
+    background-position: -100% 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hub-ring,
+  .hub-glow,
+  .edge-flow,
+  .pulse-ring,
+  .shimmer-text {
+    animation: none !important;
+  }
+}
