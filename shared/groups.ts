@@ -9,7 +9,7 @@ export interface GroupMeta {
 }
 
 export const GROUPS: Record<GroupId, GroupMeta> = {
-  core: { id: 'core', label: 'Hermaion Labs', color: '#E8E8EC', icon: 'sparkles' },
+  core: { id: 'core', label: 'Vulcan Ventureworks', color: '#E8E8EC', icon: 'sparkles' },
   offers: { id: 'offers', label: 'Offers', color: '#FF6B5B', icon: 'package' },
   ai: { id: 'ai', label: 'AI engine', color: '#8B7CF6', icon: 'cpu' },
   delivery: { id: 'delivery', label: 'Delivery and data', color: '#2DD4BF', icon: 'database' },

@@ -2,8 +2,8 @@
   "version": 1,
   "nodes": [
     {
-      "id": "hermaion-labs",
-      "label": "Hermaion Labs",
+      "id": "vulcan-ventureworks",
+      "label": "Vulcan Ventureworks",
       "size": "hub",
       "group": "core",
       "tagline": "Outsourced GTM for deep tech",
@@ -78,7 +78,7 @@
       "group": "acquisition",
       "tagline": "How we win clients",
       "icon": "magnet",
-      "description": "How Hermaion Labs finds its own clients. It leans on the IIT Kanpur network and incubators rather than paid ads.",
+      "description": "How Vulcan Ventureworks finds its own clients. It leans on the IIT Kanpur network and incubators rather than paid ads.",
       "position": { "x": -286.8, "y": 359.6 }
     },
     {
@@ -613,16 +613,16 @@
     }
   ],
   "edges": [
-    { "source": "hermaion-labs", "target": "readiness-diagnostic", "kind": "tree" },
-    { "source": "hermaion-labs", "target": "gtm-sprint", "kind": "tree" },
-    { "source": "hermaion-labs", "target": "pipeline-retainer", "kind": "tree" },
-    { "source": "hermaion-labs", "target": "client-workspace", "kind": "tree" },
-    { "source": "hermaion-labs", "target": "add-ons", "kind": "tree" },
-    { "source": "hermaion-labs", "target": "team", "kind": "tree" },
-    { "source": "hermaion-labs", "target": "customer-acquisition", "kind": "tree" },
-    { "source": "hermaion-labs", "target": "incubator-cohort", "kind": "tree" },
-    { "source": "hermaion-labs", "target": "guardrails", "kind": "tree" },
-    { "source": "hermaion-labs", "target": "ai-agent-stack", "kind": "tree" },
+    { "source": "vulcan-ventureworks", "target": "readiness-diagnostic", "kind": "tree" },
+    { "source": "vulcan-ventureworks", "target": "gtm-sprint", "kind": "tree" },
+    { "source": "vulcan-ventureworks", "target": "pipeline-retainer", "kind": "tree" },
+    { "source": "vulcan-ventureworks", "target": "client-workspace", "kind": "tree" },
+    { "source": "vulcan-ventureworks", "target": "add-ons", "kind": "tree" },
+    { "source": "vulcan-ventureworks", "target": "team", "kind": "tree" },
+    { "source": "vulcan-ventureworks", "target": "customer-acquisition", "kind": "tree" },
+    { "source": "vulcan-ventureworks", "target": "incubator-cohort", "kind": "tree" },
+    { "source": "vulcan-ventureworks", "target": "guardrails", "kind": "tree" },
+    { "source": "vulcan-ventureworks", "target": "ai-agent-stack", "kind": "tree" },
     { "source": "readiness-diagnostic", "target": "rd-readiness-review", "kind": "tree" },
     { "source": "readiness-diagnostic", "target": "rd-buyer-types", "kind": "tree" },
     { "source": "readiness-diagnostic", "target": "rd-target-companies", "kind": "tree" },

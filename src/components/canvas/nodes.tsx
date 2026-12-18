@@ -62,7 +62,7 @@ export const HubNode = memo(function HubNode({ data }: NodeProps<BubbleNode>) {
               </linearGradient>
             </defs>
             <circle cx="16" cy="16" r="13" fill="none" stroke="url(#hub-mark)" strokeWidth="2.5" />
-            <path d="M11.5 10.5v11M20.5 10.5v11M11.5 16h9" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" />
+            <path d="M11 10.5l5 11 5-11" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" />
           </svg>
           <div className="text-[17px] font-semibold leading-tight tracking-[-0.02em] text-fg">{node.label}</div>
           <div className="text-[10.5px] font-medium uppercase tracking-[0.14em] text-muted">Feature map</div>

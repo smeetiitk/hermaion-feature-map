@@ -56,7 +56,7 @@ export async function exportImage(rf: ReactFlowInstance) {
 export function exportJson() {
   const { graph } = useMap.getState();
   if (!graph) return;
-  downloadBlob(new Blob([formatGraph(graph)], { type: 'application/json' }), `hermaion-feature-map-${stamp()}.json`);
+  downloadBlob(new Blob([formatGraph(graph)], { type: 'application/json' }), `vulcan-feature-map-${stamp()}.json`);
   toast.success('JSON exported');
 }
 

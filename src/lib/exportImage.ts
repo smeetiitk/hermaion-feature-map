@@ -24,5 +24,5 @@ export async function exportPng(rf: ReactFlowInstance, theme: 'dark' | 'light') 
       transform: `translate(${viewport.x}px, ${viewport.y}px) scale(${viewport.zoom})`,
     },
   });
-  downloadDataUrl(dataUrl, `hermaion-feature-map-${stamp()}.png`);
+  downloadDataUrl(dataUrl, `vulcan-feature-map-${stamp()}.png`);
 }

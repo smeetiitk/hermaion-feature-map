@@ -12,7 +12,7 @@ Vulcan Ventureworks is a 4-person IIT Kanpur student team that acts as the outso
 - Customers are mostly cash-poor early-stage founders. Incubators are a key channel and also a buyer in their own right.
 - Constraints: about 1.5 hours a day per person during the semester; a total budget of roughly ₹5–10k; no paid investor introductions (legal risk); never guarantee sales or funding; a human approves every external message before it goes out.
 
-The hub bubble, id `hermaion-labs`, stands for the company. It still carries the earlier working name, Hermaion Labs. Don't rename it unless asked.
+The hub bubble, id `vulcan-ventureworks`, stands for the company.
 
 ## How the founders talk to you
 
@@ -65,7 +65,7 @@ The founders also edit the map in the app (dragging bubbles, the edit dialog, un
     }
   ],
   "edges": [
-    { "source": "hermaion-labs", "target": "gtm-sprint", "kind": "tree" },
+    { "source": "vulcan-ventureworks", "target": "gtm-sprint", "kind": "tree" },
     { "source": "gtm-sprint", "target": "pipeline-retainer", "kind": "upsell", "label": "Upsell" }
   ]
 }
@@ -108,7 +108,7 @@ Minor ids start with their major's prefix:
 2. Add the bubble to `nodes`. Put a minor after its siblings (the bubbles with the same `parent`) and a major after the last major. Give a minor its `parent`.
 3. **Leave out `position`.** The app places a new minor next to its parent and a new major in a free gap around the hub, clear of other bubbles and connections, then animates it in. Set a position only if a founder asks for a specific spot.
 4. Add the edges, one per line:
-   - a `tree` edge from the parent to the new bubble (`hermaion-labs` → new id for a major);
+   - a `tree` edge from the parent to the new bubble (`vulcan-ventureworks` → new id for a major);
    - `link` edges to bubbles it genuinely supports or feeds;
    - `upsell` edges only for a real step on the sales path between offers.
 5. Keep the formatting: 2-space indent, bubble keys in the order shown above, one edge per line. Make small, targeted edits; don't rewrite or reformat the whole file.

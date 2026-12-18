@@ -1,4 +1,4 @@
-# Hermaion Labs · Feature map
+# Vulcan Ventureworks · Feature map
 
 An interactive, zoomable map of everything the agency offers and how it runs, built to be edited with [Claude Code](https://code.claude.com). No API key or API credits needed.
 

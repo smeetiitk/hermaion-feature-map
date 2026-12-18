@@ -14,8 +14,8 @@ interface MajorSeed {
 }
 
 const HUB: FeatureNode = {
-  id: 'hermaion-labs',
-  label: 'Hermaion Labs',
+  id: 'vulcan-ventureworks',
+  label: 'Vulcan Ventureworks',
   size: 'hub',
   group: 'core',
   icon: 'sparkles',
@@ -132,7 +132,7 @@ const MAJORS: MajorSeed[] = [
     icon: 'magnet',
     tagline: 'How we win clients',
     description:
-      'How Hermaion Labs finds its own clients. It leans on the IIT Kanpur network and incubators rather than paid ads.',
+      'How Vulcan Ventureworks finds its own clients. It leans on the IIT Kanpur network and incubators rather than paid ads.',
     minors: [
       ['ca-incubators', 'Incubator partnerships (SIIC IITK)', 'handshake', 'Partnerships with incubators like SIIC IIT Kanpur, which can buy cohort programmes and refer their startups to us.'],
       ['ca-warm-intros', 'Warm intros from profs and staff', 'graduation-cap', 'Introductions to founders through professors and staff who already know the deep-tech startups on campus.'],

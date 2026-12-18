@@ -249,7 +249,7 @@ export function Brand() {
     <div className="glass flex h-11 items-center gap-2.5 rounded-[14px] pl-2 pr-3.5">
       <img src="/favicon.svg" alt="" className="size-7 rounded-[8px]" />
       <div className="leading-tight">
-        <div className="text-[13px] font-semibold tracking-[-0.01em] text-fg">Hermaion Labs</div>
+        <div className="text-[13px] font-semibold tracking-[-0.01em] text-fg">Vulcan Ventureworks</div>
         <div className="text-[11px] text-subtle">Feature map</div>
       </div>
     </div>
