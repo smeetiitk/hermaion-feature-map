@@ -98,7 +98,6 @@ Minor ids start with their major's prefix:
 | `add-ons` | `ao-` |
 | `team` | `team-` |
 | `customer-acquisition` | `ca-` |
-| `incubator-cohort` | `ic-` |
 | `guardrails` | `gr-` |
 | `ai-agent-stack` | `ai-` |
 | `incubator-partnership` | `ip-` |

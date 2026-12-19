@@ -82,16 +82,6 @@
       "position": { "x": -286.8, "y": 359.6 }
     },
     {
-      "id": "incubator-cohort",
-      "label": "Incubator Cohort Program",
-      "size": "major",
-      "group": "offers",
-      "tagline": "₹1–2L per cohort",
-      "icon": "graduation-cap",
-      "description": "A package sold to incubators that gives every startup in a cohort go-to-market support at once. One buyer, many startups, and a steady source of future Sprint clients.",
-      "position": { "x": -437.5, "y": 142.1 }
-    },
-    {
       "id": "guardrails",
       "label": "Guardrails",
       "size": "major",
@@ -524,46 +514,6 @@
       "position": { "x": -835, "y": 476 }
     },
     {
-      "id": "ic-diagnostics",
-      "label": "Diagnostic per startup",
-      "size": "minor",
-      "group": "offers",
-      "parent": "incubator-cohort",
-      "icon": "stethoscope",
-      "description": "A lighter Readiness Diagnostic for each startup in the cohort, run in parallel.",
-      "position": { "x": -662.5, "y": 319 }
-    },
-    {
-      "id": "ic-workshops",
-      "label": "2 group workshops",
-      "size": "minor",
-      "group": "offers",
-      "parent": "incubator-cohort",
-      "icon": "users-round",
-      "description": "Two hands-on workshops on finding buyers and turning pilots into paid orders.",
-      "position": { "x": -793.3, "y": 297.7 }
-    },
-    {
-      "id": "ic-sprint-lite",
-      "label": "Sprint-lite for top teams",
-      "size": "minor",
-      "group": "offers",
-      "parent": "incubator-cohort",
-      "icon": "zap",
-      "description": "A shortened GTM Sprint for the most promising startups, picked together with the incubator.",
-      "position": { "x": -708.8, "y": 195.6 }
-    },
-    {
-      "id": "ic-impact-report",
-      "label": "Cohort impact report",
-      "size": "minor",
-      "group": "offers",
-      "parent": "incubator-cohort",
-      "icon": "award",
-      "description": "A report showing outcomes across the cohort, which the incubator can use with its own funders.",
-      "position": { "x": -833.7, "y": 151.3 }
-    },
-    {
       "id": "gr-approval-gate",
       "label": "Human approval gate",
       "size": "minor",
@@ -732,7 +682,6 @@
     { "source": "vulcan-ventureworks", "target": "add-ons", "kind": "tree" },
     { "source": "vulcan-ventureworks", "target": "team", "kind": "tree" },
     { "source": "vulcan-ventureworks", "target": "customer-acquisition", "kind": "tree" },
-    { "source": "vulcan-ventureworks", "target": "incubator-cohort", "kind": "tree" },
     { "source": "vulcan-ventureworks", "target": "guardrails", "kind": "tree" },
     { "source": "vulcan-ventureworks", "target": "ai-agent-stack", "kind": "tree" },
     { "source": "vulcan-ventureworks", "target": "incubator-partnership", "kind": "tree" },
@@ -776,10 +725,6 @@
     { "source": "customer-acquisition", "target": "ca-ashine-svnit", "kind": "tree" },
     { "source": "customer-acquisition", "target": "ca-bits-goa-bionest", "kind": "tree" },
     { "source": "customer-acquisition", "target": "ca-iit-incubators", "kind": "tree" },
-    { "source": "incubator-cohort", "target": "ic-diagnostics", "kind": "tree" },
-    { "source": "incubator-cohort", "target": "ic-workshops", "kind": "tree" },
-    { "source": "incubator-cohort", "target": "ic-sprint-lite", "kind": "tree" },
-    { "source": "incubator-cohort", "target": "ic-impact-report", "kind": "tree" },
     { "source": "guardrails", "target": "gr-approval-gate", "kind": "tree" },
     { "source": "guardrails", "target": "gr-no-guarantees", "kind": "tree" },
     { "source": "guardrails", "target": "gr-no-paid-intros", "kind": "tree" },
@@ -801,7 +746,6 @@
     { "source": "ai-agent-stack", "target": "pipeline-retainer", "kind": "link" },
     { "source": "client-workspace", "target": "gtm-sprint", "kind": "link" },
     { "source": "client-workspace", "target": "pipeline-retainer", "kind": "link" },
-    { "source": "customer-acquisition", "target": "incubator-cohort", "kind": "link" },
     { "source": "guardrails", "target": "ai-agent-stack", "kind": "link" },
     { "source": "readiness-diagnostic", "target": "gtm-sprint", "kind": "upsell", "label": "Upsell" },
     { "source": "gtm-sprint", "target": "pipeline-retainer", "kind": "upsell", "label": "Upsell" },
