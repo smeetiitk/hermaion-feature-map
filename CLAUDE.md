@@ -101,6 +101,7 @@ Minor ids start with their major's prefix:
 | `incubator-cohort` | `ic-` |
 | `guardrails` | `gr-` |
 | `ai-agent-stack` | `ai-` |
+| `incubator-partnership` | `ip-` |
 
 ### Adding an approved feature
 

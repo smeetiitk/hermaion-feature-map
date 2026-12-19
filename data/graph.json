@@ -6,7 +6,7 @@
       "label": "Vulcan Ventureworks",
       "size": "hub",
       "group": "core",
-      "tagline": "Outsourced GTM for deep tech",
+      "tagline": "Sales partner for incubators and their startups",
       "icon": "sparkles",
       "description": "The outsourced go-to-market team for hardware and deep-tech startups that have a working prototype but are stuck between pilot and first paid order. Four IIT Kanpur students, an AI agent stack and a strict set of guardrails.",
       "position": { "x": 0, "y": 0 }
@@ -16,9 +16,9 @@
       "label": "Readiness Diagnostic",
       "size": "major",
       "group": "offers",
-      "tagline": "₹10k · 1 week",
+      "tagline": "Per-startup add-on · ₹10k · 1 week",
       "icon": "scan-search",
-      "description": "A one-week, fixed-fee review of whether a startup is ready to sell, and to whom. It is the low-risk entry offer that earns trust and feeds the GTM Sprint.",
+      "description": "A one-week, fixed-fee review of whether a startup is ready to sell, and to whom. It is the low-risk entry offer that earns trust and feeds the GTM Sprint. Sold per startup, as an add-on to an incubator partnership.",
       "position": { "x": 0, "y": -460 }
     },
     {
@@ -26,9 +26,9 @@
       "label": "GTM Sprint",
       "size": "major",
       "group": "offers",
-      "tagline": "₹20–35k · 4 weeks",
+      "tagline": "Per-startup add-on · ₹20–35k · 4 weeks",
       "icon": "rocket",
-      "description": "A four-week sprint that builds the sales story and assets, runs outreach and books qualified meetings. It turns what the Diagnostic found into real pipeline.",
+      "description": "A four-week sprint that builds the sales story and assets, runs outreach and books qualified meetings. It turns what the Diagnostic found into real pipeline. Sold per startup, as an add-on to an incubator partnership.",
       "position": { "x": 332.5, "y": -317.9 }
     },
     {
@@ -110,6 +110,16 @@
       "icon": "bot",
       "description": "The AI agents that produce first drafts of research, strategy and ops work. They let four people with 1.5 hours a day deliver like a much larger team.",
       "position": { "x": -286.8, "y": -359.6 }
+    },
+    {
+      "id": "incubator-partnership",
+      "label": "Incubator Partnership",
+      "size": "major",
+      "group": "offers",
+      "tagline": "Free trial → ₹1–2L per batch",
+      "icon": "handshake",
+      "description": "The core offer: incubators bring us in as the sales partner for their startups. It starts with a free trial, moves to paid batches and grows into a yearly partnership.",
+      "position": { "x": 351.8, "y": -936.1 }
     },
     {
       "id": "rd-readiness-review",
@@ -393,20 +403,22 @@
     },
     {
       "id": "team-shiv",
-      "label": "Shiv",
+      "label": "Shiv (design)",
       "size": "minor",
       "group": "team",
       "parent": "team",
+      "tagline": "Joins before the first paid batch",
       "icon": "palette",
       "description": "Owns design: decks, one-pagers, landing pages and the visual quality of everything we ship.",
       "position": { "x": -38, "y": 846.4 }
     },
     {
       "id": "team-vishesh",
-      "label": "Vishesh",
+      "label": "Vishesh (research)",
       "size": "minor",
       "group": "team",
       "parent": "team",
+      "tagline": "Joins before the first paid batch",
       "icon": "flask-conical",
       "description": "Leads research and delivery, making sure every engagement hits its deliverables on time.",
       "position": { "x": -98.7, "y": 728.6 }
@@ -470,6 +482,46 @@
       "icon": "quote",
       "description": "Turning each client win into a short case study and asking happy founders for referrals.",
       "position": { "x": -553.7, "y": 483.8 }
+    },
+    {
+      "id": "ca-siic-iitk",
+      "label": "SIIC IITK",
+      "size": "minor",
+      "group": "acquisition",
+      "parent": "customer-acquisition",
+      "icon": "building-2",
+      "description": "The incubator at IIT Kanpur, where the team already has a network.",
+      "position": { "x": -227.1, "y": 699 }
+    },
+    {
+      "id": "ca-ashine-svnit",
+      "label": "ASHINE SVNIT",
+      "size": "minor",
+      "group": "acquisition",
+      "parent": "customer-acquisition",
+      "icon": "building-2",
+      "description": "ASHINE at SVNIT, Surat. A target incubator partner.",
+      "position": { "x": -520, "y": 300 }
+    },
+    {
+      "id": "ca-bits-goa-bionest",
+      "label": "BITS Goa BioNEST",
+      "size": "minor",
+      "group": "acquisition",
+      "parent": "customer-acquisition",
+      "icon": "flask-conical",
+      "description": "The BioNEST incubator at BITS Pilani's Goa campus. A target incubator partner.",
+      "position": { "x": -188, "y": 535 }
+    },
+    {
+      "id": "ca-iit-incubators",
+      "label": "5–6 other IIT incubators",
+      "size": "minor",
+      "group": "acquisition",
+      "parent": "customer-acquisition",
+      "icon": "landmark",
+      "description": "Incubators at 5–6 other IITs to approach as partners.",
+      "position": { "x": -835, "y": 476 }
     },
     {
       "id": "ic-diagnostics",
@@ -562,6 +614,26 @@
       "position": { "x": -662.5, "y": -319 }
     },
     {
+      "id": "gr-bill-incubator",
+      "label": "Bill the incubator, never SISFS startups",
+      "size": "minor",
+      "group": "guardrails",
+      "parent": "guardrails",
+      "icon": "wallet",
+      "description": "Invoices go to the incubator. Startups funded under the Startup India Seed Fund Scheme (SISFS) are never billed directly.",
+      "position": { "x": -650, "y": 45 }
+    },
+    {
+      "id": "gr-promise-work",
+      "label": "Promise the work, not valuations or funding",
+      "size": "minor",
+      "group": "guardrails",
+      "parent": "guardrails",
+      "icon": "clipboard-check",
+      "description": "Agreements cover the work we deliver, never a valuation, a funding round or an investor's decision.",
+      "position": { "x": -537, "y": -354 }
+    },
+    {
       "id": "ai-research",
       "label": "Research agent",
       "size": "minor",
@@ -610,6 +682,46 @@
       "icon": "coins",
       "description": "Scans grant and scheme databases such as SISFS and BIRAC for matches to a startup's profile.",
       "position": { "x": -348.4, "y": -647.5 }
+    },
+    {
+      "id": "ip-free-trial",
+      "label": "Free 4-week trial (2–3 startups)",
+      "size": "minor",
+      "group": "offers",
+      "parent": "incubator-partnership",
+      "icon": "calendar-range",
+      "description": "Four weeks of free work with 2–3 of the incubator's startups, so the incubator sees results before it pays.",
+      "position": { "x": 246.5, "y": -1168.3 }
+    },
+    {
+      "id": "ip-paid-batch",
+      "label": "Paid batch (₹1–2L for 5–8 startups)",
+      "size": "minor",
+      "group": "offers",
+      "parent": "incubator-partnership",
+      "icon": "coins",
+      "description": "The incubator pays ₹1–2L for us to work with 5–8 of its startups as one batch.",
+      "position": { "x": 376.7, "y": -1189.9 }
+    },
+    {
+      "id": "ip-yearly",
+      "label": "Yearly partnership",
+      "size": "minor",
+      "group": "offers",
+      "parent": "incubator-partnership",
+      "icon": "calendar",
+      "description": "A year-long agreement for incubators that keep working with us after a paid batch.",
+      "position": { "x": 500.2, "y": -1143.4 }
+    },
+    {
+      "id": "ip-results-report",
+      "label": "Batch results report",
+      "size": "minor",
+      "group": "offers",
+      "parent": "incubator-partnership",
+      "icon": "file-check",
+      "description": "A report for the incubator on what each startup in the batch achieved. It's the evidence for renewing and for the incubator's own reporting.",
+      "position": { "x": 584, "y": -1041.4 }
     }
   ],
   "edges": [
@@ -623,6 +735,7 @@
     { "source": "vulcan-ventureworks", "target": "incubator-cohort", "kind": "tree" },
     { "source": "vulcan-ventureworks", "target": "guardrails", "kind": "tree" },
     { "source": "vulcan-ventureworks", "target": "ai-agent-stack", "kind": "tree" },
+    { "source": "vulcan-ventureworks", "target": "incubator-partnership", "kind": "tree" },
     { "source": "readiness-diagnostic", "target": "rd-readiness-review", "kind": "tree" },
     { "source": "readiness-diagnostic", "target": "rd-buyer-types", "kind": "tree" },
     { "source": "readiness-diagnostic", "target": "rd-target-companies", "kind": "tree" },
@@ -659,6 +772,10 @@
     { "source": "customer-acquisition", "target": "ca-campus-visits", "kind": "tree" },
     { "source": "customer-acquisition", "target": "ca-linkedin", "kind": "tree" },
     { "source": "customer-acquisition", "target": "ca-case-studies", "kind": "tree" },
+    { "source": "customer-acquisition", "target": "ca-siic-iitk", "kind": "tree" },
+    { "source": "customer-acquisition", "target": "ca-ashine-svnit", "kind": "tree" },
+    { "source": "customer-acquisition", "target": "ca-bits-goa-bionest", "kind": "tree" },
+    { "source": "customer-acquisition", "target": "ca-iit-incubators", "kind": "tree" },
     { "source": "incubator-cohort", "target": "ic-diagnostics", "kind": "tree" },
     { "source": "incubator-cohort", "target": "ic-workshops", "kind": "tree" },
     { "source": "incubator-cohort", "target": "ic-sprint-lite", "kind": "tree" },
@@ -668,11 +785,17 @@
     { "source": "guardrails", "target": "gr-no-paid-intros", "kind": "tree" },
     { "source": "guardrails", "target": "gr-founder-on-calls", "kind": "tree" },
     { "source": "guardrails", "target": "gr-outreach-domain", "kind": "tree" },
+    { "source": "guardrails", "target": "gr-bill-incubator", "kind": "tree" },
+    { "source": "guardrails", "target": "gr-promise-work", "kind": "tree" },
     { "source": "ai-agent-stack", "target": "ai-research", "kind": "tree" },
     { "source": "ai-agent-stack", "target": "ai-strategy", "kind": "tree" },
     { "source": "ai-agent-stack", "target": "ai-sales-ops", "kind": "tree" },
     { "source": "ai-agent-stack", "target": "ai-marketing", "kind": "tree" },
     { "source": "ai-agent-stack", "target": "ai-funding", "kind": "tree" },
+    { "source": "incubator-partnership", "target": "ip-free-trial", "kind": "tree" },
+    { "source": "incubator-partnership", "target": "ip-paid-batch", "kind": "tree" },
+    { "source": "incubator-partnership", "target": "ip-yearly", "kind": "tree" },
+    { "source": "incubator-partnership", "target": "ip-results-report", "kind": "tree" },
     { "source": "ai-agent-stack", "target": "readiness-diagnostic", "kind": "link" },
     { "source": "ai-agent-stack", "target": "gtm-sprint", "kind": "link" },
     { "source": "ai-agent-stack", "target": "pipeline-retainer", "kind": "link" },
@@ -681,6 +804,8 @@
     { "source": "customer-acquisition", "target": "incubator-cohort", "kind": "link" },
     { "source": "guardrails", "target": "ai-agent-stack", "kind": "link" },
     { "source": "readiness-diagnostic", "target": "gtm-sprint", "kind": "upsell", "label": "Upsell" },
-    { "source": "gtm-sprint", "target": "pipeline-retainer", "kind": "upsell", "label": "Upsell" }
+    { "source": "gtm-sprint", "target": "pipeline-retainer", "kind": "upsell", "label": "Upsell" },
+    { "source": "ip-free-trial", "target": "ip-paid-batch", "kind": "upsell" },
+    { "source": "ip-paid-batch", "target": "ip-yearly", "kind": "upsell" }
   ]
 }
